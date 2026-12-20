@@ -23,6 +23,7 @@ exports.getOSMapIndex = (req, res, next) => {
 	if (range === '') {
 		range = 'EXPLORER';
 	}
+
 	dbfunc.getData(`http://${db.url}:${server.port}/api/collection/maplist?range=${range}`)
 		.then((rows) => {
 			res.render('main-page/map-list', {
@@ -122,16 +123,24 @@ exports.getScoreItem = (req, res, next) => {
 //
 // Polychromos functions
 //
-exports.getPolychromosIndex = (req, res, next) => {
-	dbfunc.getData(`http://${db.url}:${server.port}/api/collection/polychromlist`)
-		.then((rows) => {
-			res.render('main-page/polychromos-list', {
-				items: rows,
-				pageTitle: 'Polychromos Pencils',
-				path: '/'
-			});
-		})
-    	.catch(err => console.log(err));
+exports.getPolychromosIndex = async (req, res, next) => {
+
+	try {
+		const [filter_list, rows] = await Promise.all([
+			dbfunc.getData(`http://${db.url}:${server.port}/api/collection/filterlist/get?collection=${encodeURIComponent("POLYCHROMOS PENCILS")}&dimcol=LOCATION`),
+			dbfunc.getData(`http://${db.url}:${server.port}/api/collection/polychromlist`)
+		]);
+
+		res.render('main-page/polychromos-list', {
+			location_list: filter_list,
+			items: rows,
+			pageTitle: 'Polychromos Pencils',
+			path: '/'
+		});
+	} catch (err) {
+		next(err);
+	}
+
 };
 
 exports.getPolychromosItem = (req, res, next) => {

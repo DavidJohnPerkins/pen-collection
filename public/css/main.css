@@ -15,6 +15,12 @@ main {
   margin: auto;
 }
 
+.polychromos-list-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
 form {
   display: inline;
 }
@@ -323,5 +329,15 @@ form {
 
   #side-menu-toggle {
     display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .polychromos-list-layout {
+    flex-direction: column;
+  }
+
+  .polychromos-list-layout > .sidebar {
+    width: 100%;
   }
 }
